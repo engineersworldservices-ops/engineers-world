@@ -1,0 +1,958 @@
+<html>
+<!DOCTYPE html>
+<html lang="English">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Engineers World | PPT & HTML Services</title>
+
+    <style>
+        /* =========================
+           BASIC SETTINGS
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            background: #0f172a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.9),
+                    rgba(30, 58, 138, 0.9));
+        }
+
+        .hero-content {
+            max-width: 850px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .main-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #38bdf8;
+            color: #0f172a;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-button:hover {
+            background: #0ea5e9;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+            color: #64748b;
+        }
+
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 50px;
+        }
+
+        .service-card h3 {
+            margin: 18px 0 12px;
+            color: #1e3a8a;
+        }
+
+        .service-card p {
+            color: #64748b;
+        }
+
+
+        /* =========================
+           PRICING
+        ========================= */
+
+        #pricing {
+            background: #eaf2ff;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 25px;
+        }
+
+        .price-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .price-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 35px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .price-card li {
+            margin: 10px 0;
+            color: #475569;
+        }
+
+        .order-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .order-button:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================
+           PORTFOLIO
+        ========================= */
+
+        .portfolio {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .portfolio-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-card .project-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .portfolio-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .portfolio-card p {
+            color: #64748b;
+        }
+
+
+        /* =========================
+           HOW IT WORKS
+        ========================= */
+
+        #how-it-works {
+            background: #0f172a;
+            color: white;
+        }
+
+        #how-it-works .section-title {
+            color: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            margin: auto;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin: 15px 0 10px;
+        }
+
+        .step p {
+            color: #cbd5e1;
+        }
+
+
+        /* =========================
+           ORDER SECTION
+        ========================= */
+
+        .order-section {
+            text-align: center;
+            background: #e0f2fe;
+        }
+
+        .order-section h2 {
+            font-size: 40px;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .order-section p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #475569;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-container {
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #020617;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            margin: 7px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            Engineers World
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#services">Services</a>
+            </li>
+
+            <li>
+                <a href="#pricing">Pricing</a>
+            </li>
+
+            <li>
+                <a href="#portfolio">Portfolio</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to
+                <span>Engineers World</span>
+            </h1>
+
+            <p>
+                Affordable PowerPoint presentations
+                and simple HTML projects for students,
+                engineers and individuals.
+            </p>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMBmIYF6iubriKlzcfINTxznSSuCmaQsql51sP2QhpXCb5Xw/viewform"
+                target="_blank" class="main-button">
+
+                Place an Order
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SERVICES
+    ========================= -->
+
+    <section id="services">
+
+        <h2 class="section-title">
+            Our Services
+        </h2>
+
+        <p class="section-description">
+            We provide simple and affordable digital
+            services for students and individuals.
+        </p>
+
+
+        <div class="services">
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    📊
+                </div>
+
+                <h3>
+                    PowerPoint Presentations
+                </h3>
+
+                <p>
+                    Professional presentation layouts
+                    for school, college, engineering
+                    and personal projects.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Simple HTML Websites
+                </h3>
+
+                <p>
+                    Basic HTML and CSS websites
+                    for student projects and personal
+                    pages.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🛠️
+                </div>
+
+                <h3>
+                    HTML/CSS Editing
+                </h3>
+
+                <p>
+                    Help with basic HTML and CSS
+                    corrections and improvements.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PRICING
+    ========================= -->
+
+    <section id="pricing">
+
+        <h2 class="section-title">
+            Starting Prices
+        </h2>
+
+        <p class="section-description">
+            Prices depend on the size and requirements
+            of your project.
+        </p>
+
+
+        <div class="pricing-container">
+
+
+            <div class="price-card">
+
+                <h3>
+                    Basic PPT
+                </h3>
+
+                <div class="price">
+                    ₹75+
+                </div>
+
+                <ul>
+
+                    <li>✔ Basic presentation</li>
+                    <li>✔ Simple formatting</li>
+                    <li>✔ Student projects</li>
+
+                </ul>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMBmIYF6iubriKlzcfINTxznSSuCmaQsql51sP2QhpXCb5Xw/viewform"
+                    target="_blank" class="order-button">
+
+                    Order Now
+
+                </a>
+
+            </div>
+
+
+
+            <div class="price-card">
+
+                <h3>
+                    Professional PPT
+                </h3>
+
+                <div class="price">
+                    ₹150+
+                </div>
+
+                <ul>
+
+                    <li>✔ Better design</li>
+                    <li>✔ Images & graphics</li>
+                    <li>✔ Presentation-ready</li>
+
+                </ul>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMBmIYF6iubriKlzcfINTxznSSuCmaQsql51sP2QhpXCb5Xw/viewform"
+                    target="_blank" class="order-button">
+
+                    Order Now
+
+                </a>
+
+            </div>
+
+
+
+            <div class="price-card">
+
+                <h3>
+                    Basic HTML Website
+                </h3>
+
+                <div class="price">
+                    ₹200+
+                </div>
+
+                <ul>
+
+                    <li>✔ HTML & CSS</li>
+                    <li>✔ Responsive layout</li>
+                    <li>✔ Basic website</li>
+
+                </ul>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMBmIYF6iubriKlzcfINTxznSSuCmaQsql51sP2QhpXCb5Xw/viewform"
+                    target="_blank" class="order-button">
+
+                    Order Now
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PORTFOLIO
+    ========================= -->
+
+    <section id="portfolio">
+
+        <h2 class="section-title">
+            Portfolio
+        </h2>
+
+        <p class="section-description">
+            Example projects will be displayed here.
+            Add your own work as you create it.
+        </p>
+
+
+        <div class="portfolio">
+
+
+            <div class="portfolio-card">
+
+                <div class="project-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Engineering PPT
+                </h3>
+
+                <p>
+                    Example engineering presentation.
+                </p>
+
+            </div>
+
+
+            <div class="portfolio-card">
+
+                <div class="project-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Student HTML Project
+                </h3>
+
+                <p>
+                    Example HTML project website.
+                </p>
+
+            </div>
+
+
+            <div class="portfolio-card">
+
+                <div class="project-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Personal Website
+                </h3>
+
+                <p>
+                    Example personal portfolio website.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         HOW IT WORKS
+    ========================= -->
+
+    <section id="how-it-works">
+
+        <h2 class="section-title">
+            How It Works
+        </h2>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Place Order
+                </h3>
+
+                <p>
+                    Fill out our order form with
+                    your project requirements.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    We Review
+                </h3>
+
+                <p>
+                    We review your requirements
+                    and discuss the project.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Create
+                </h3>
+
+                <p>
+                    Your PPT or HTML project
+                    is prepared according to
+                    the agreed requirements.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <h3>
+                    Delivery
+                </h3>
+
+                <p>
+                    The completed project is
+                    delivered to the customer.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ORDER
+    ========================= -->
+
+    <section class="order-section">
+
+        <h2>
+            Ready to Start?
+        </h2>
+
+        <p>
+            Tell us what you need and we will
+            review your project requirements.
+        </p>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMBmIYF6iubriKlzcfINTxznSSuCmaQsql51sP2QhpXCb5Xw/viewform"
+            target="_blank" class="main-button">
+
+            Submit Your Order
+
+        </a>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact">
+
+        <div class="contact-container">
+
+            <h2 class="section-title">
+                Contact Us
+            </h2>
+
+            <div class="contact-box">
+
+                <p>
+                    📧 Email:
+                    engineersworld.services@gmail.com
+                </p>
+
+                <p>
+                    📱 Phone:
+                    +91 7708497644
+                </p>
+
+                <p>
+                    📍 India
+                </p>
+
+                <p>
+                    We will respond to your
+                    project enquiry as soon as possible.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Engineers World
+        </p>
+
+        <p>
+            PPT & HTML Services
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
